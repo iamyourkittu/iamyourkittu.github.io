@@ -35,6 +35,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .tb{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--line)}
 .tb div{padding:12px 24px;border-bottom:1px solid var(--soft)}
 .tb div:nth-child(odd){border-right:1px solid var(--soft)}
+.tb div.wide{grid-column:1/-1;border-right:0}
 .tb dt{font-size:14px;color:var(--muted)}
 .tb dd{margin:0;font-weight:600}
 .tb .tenure dd{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;line-height:1.2}
@@ -74,15 +75,30 @@ footer{margin-top:48px;color:var(--muted);font-size:14px}
     </header>
     <dl class="tb" style="margin:0">
       <div><dt>Designation</dt><dd>Senior Associate Engineer</dd></div>
-      <div><dt>Company</dt><dd>Nisshinbo Comprehensive Precision Machining (Gurgaon) Pvt Ltd</dd></div>
-      <div class="tenure"><dt>Time in this role</dt><dd id="tenure">3 years</dd></div>
+      <div class="tenure"><dt>Time in this role</dt><dd id="tenure">1 year 4 months</dd></div>
+      <div class="tenure"><dt>Total experience</dt><dd id="total">3 years 4 months</dd></div>
       <div><dt>Location</dt><dd>Siwan, Bihar</dd></div>
+      <div class="wide"><dt>Company</dt><dd>Nisshinbo Comprehensive Precision Machining (Gurgaon) Pvt Ltd</dd></div>
     </dl>
   </div>
 
   <section>
     <h2>About</h2>
     <p class="lead">I am a maintenance technician with <span id="exp">3 years</span> of experience in CNC manufacturing. I handle preventive and breakdown maintenance on CNC, HMC and VMC machines, and I focus on troubleshooting quickly, reducing downtime and improving machine efficiency.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <p class="lead" style="margin-bottom:12px">Nisshinbo Comprehensive Precision Machining (Gurgaon) Pvt Ltd</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Role</th><th>Period</th></tr></thead>
+        <tbody>
+          <tr><td>Senior Associate Engineer</td><td>3 Aug 2025 – Present</td></tr>
+          <tr><td>DET</td><td>2 Aug 2023 – 3 Aug 2025</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section>
@@ -116,7 +132,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px}
     <div>
       <h2>Skills</h2>
       <ul class="skills">
-        <li>CNC maintenance</li><li>HMC &amp; VMC</li><li>Preventive maintenance</li><li>Breakdown maintenance</li><li>AOI operation</li><li>Machine documentation</li><li>MS Excel</li><li>MS Word</li>
+        <li>CNC maintenance</li><li>HMC &amp; VMC</li><li>Preventive maintenance</li><li>Breakdown maintenance</li><li>AOI operation</li><li>MTTR, MTBF &amp; downtime tracking</li><li>Machine documentation</li><li>MS Excel</li><li>MS Word</li>
       </ul>
     </div>
     <div>
@@ -147,14 +163,17 @@ footer{margin-top:48px;color:var(--muted);font-size:14px}
 <script>
 (function(){
   try{
-    var s=new Date(2023,7,2),n=new Date();
+    var f=function(s){var n=new Date();
     var m=(n.getFullYear()-s.getFullYear())*12+(n.getMonth()-s.getMonth());
     if(n.getDate()<s.getDate())m--;
-    if(m<0)return;
+    if(m<0)return '';
     var y=Math.floor(m/12),r=m%12,t=[];
     if(y)t.push(y+(y===1?' year':' years'));
     if(r)t.push(r+(r===1?' month':' months'));
-    if(t.length){var x=t.join(' ');document.getElementById('tenure').textContent=x;document.getElementById('exp').textContent=x;}
+    return t.join(' ');};
+    var total=f(new Date(2023,7,2)),role=f(new Date(2025,7,3));
+    if(total){document.getElementById('total').textContent=total;document.getElementById('exp').textContent=total;}
+    if(role)document.getElementById('tenure').textContent=role;
   }catch(e){}
 })();
 </script>
